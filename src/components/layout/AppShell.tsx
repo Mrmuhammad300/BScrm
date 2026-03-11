@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-type View = 'deals' | 'reps' | 'calculator'
+type View = 'deals' | 'reps' | 'calculator' | 'infrastack'
 
 interface Props {
   activeView: View
@@ -33,7 +33,18 @@ export function AppShell({ activeView, onNavigate, children }: Props) {
             active={activeView === 'calculator'}
             onClick={() => onNavigate('calculator')}
           />
+          <li className="sidebar-nav-divider" />
+          <NavItem
+            label="InfraStack AI"
+            active={activeView === 'infrastack'}
+            onClick={() => onNavigate('infrastack')}
+            accent
+          />
         </ul>
+
+        <div className="sidebar-footer">
+          <span className="sidebar-footer-text">AI Development Office</span>
+        </div>
       </nav>
 
       <main className="main-content">{children}</main>
@@ -45,17 +56,19 @@ function NavItem({
   label,
   active,
   onClick,
+  accent,
 }: {
   label: string
   active: boolean
   onClick: () => void
+  accent?: boolean
 }) {
   return (
     <li>
       <button
-        className={`nav-item ${active ? 'nav-item-active' : ''}`}
+        className={`nav-item ${active ? 'nav-item-active' : ''} ${accent && !active ? 'nav-item-accent' : ''}`}
         onClick={onClick}
-        data-testid={`nav-${label.toLowerCase()}`}
+        data-testid={`nav-${label.toLowerCase().replace(/\s+/g, '-')}`}
       >
         {label}
       </button>

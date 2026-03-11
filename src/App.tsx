@@ -3,8 +3,9 @@ import { AppShell } from './components/layout/AppShell'
 import { DealsView } from './components/deals/DealsView'
 import { RepsView } from './components/reps/RepsView'
 import { InstallCostCalculator } from './components/calculator/InstallCostCalculator'
+import { InfraStackHub } from './infrastack/components/InfraStackHub'
 
-type View = 'deals' | 'reps' | 'calculator'
+type View = 'deals' | 'reps' | 'calculator' | 'infrastack'
 
 function App() {
   const [activeView, setActiveView] = useState<View>('deals')
@@ -24,6 +25,7 @@ function App() {
           <InstallCostCalculator />
         </div>
       )}
+      {activeView === 'infrastack' && <InfraStackHub />}
     </AppShell>
   )
 }
